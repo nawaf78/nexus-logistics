@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style id="dynamic-color-styles">
+    @layer base {
+      :root {
+        --palette-primary: #3B82F6;
+        --palette-secondary: #F97316;
+        --text-primary: #0F172A;
+        --text-secondary: #64748B;
+        --text-tertiary: #F4F4F6;
+        --background-default: #F8FAFC;
+        --background-paper: #FFFFFF;
+        --borders-main: #E2E8F0;
+      }
+
+      :dir(ltr) {
+        font-family: "Manrope", system-ui, sans-serif;
+      }
+    }
+
+    .bg-cp_palette_primary {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .bg-cp_palette_secondary {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .bg-cp_background_default {
+      background-color: var(--background-default) !important;
+    }
+
+    .bg-cp_background_paper {
+      background-color: var(--background-paper) !important;
+    }
+
+    .text-cp_palette_primary {
+      color: var(--palette-primary) !important;
+    }
+
+    .text-cp_palette_secondary {
+      color: var(--palette-secondary) !important;
+    }
+
+    .text-cp_text_primary {
+      color: var(--text-primary) !important;
+    }
+
+    .text-cp_text_secondary {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-cp_text_tertiary {
+      color: var(--text-tertiary) !important;
+    }
+
+    .text-cp_text_tertiary_60 {
+      color: rgba(244, 244, 246, 0.6) !important;
+    }
+
+    .text-cp_text_tertiary_40 {
+      color: rgba(244, 244, 246, 0.4) !important;
+    }
+
+    .text-cp_text_tertiary_30 {
+      color: rgba(244, 244, 246, 0.3) !important;
+    }
+
+    .border-cp_borders_main {
+      border-color: var(--borders-main) !important;
+    }
+
+    .hover\:bg-cp_palette_primary:hover {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .hover\:bg-cp_palette_secondary:hover {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .hover\:bg-cp_background_default:hover {
+      background-color: var(--background-default) !important;
+    }
+
+    .hover\:bg-cp_background_paper:hover {
+      background-color: var(--background-paper) !important;
+    }
+
+    .hover\:text-cp_palette_primary:hover {
+      color: var(--palette-primary) !important;
+    }
+
+    .hover\:text-cp_palette_secondary:hover {
+      color: var(--palette-secondary) !important;
+    }
+
+    .hover\:text-cp_text_primary:hover {
+      color: var(--text-primary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary:hover {
+      color: var(--text-tertiary) !important;
+    }
+
+    .font-display {
+      font-family: 'Barlow Condensed', Impact, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="fixed w-full z-50 bg-cp_background_paper border-b border-cp_borders_main">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8 py-4 grid grid-cols-3 items-center">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-500">
+        <a href="home.html"
+          class="text-cp_text_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>Home</span></a>
+        <a href="services.html"
+          class="text-cp_text_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>Services</span></a>
+      </nav>
+      <div class="flex justify-center">
+        <a href="home.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-cp_palette_primary flex items-center justify-center">
+            <svg class="w-4 h-4 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <span class="font-display text-2xl font-700 tracking-[0.15em] uppercase text-cp_palette_primary">NEXUS</span>
+        </a>
+      </div>
+      <div class="hidden md:flex items-center justify-end gap-8 text-sm font-500">
+        <a href="about.html"
+          class="text-cp_text_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>About</span></a>
+        <a href="contact.html" class="text-cp_text_primary font-600 border-b-2 pb-0.5"><span>Contact</span></a>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end">
+        <span id="bar1" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar2" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar3" class="block w-5 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+      </button>
+    </div>
+    <div id="mobile-menu"
+      class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_background_paper border-t border-cp_borders_main">
+      <a href="home.html" class="text-cp_text_secondary"><span>Home</span></a>
+      <a href="services.html" class="text-cp_text_secondary"><span>Services</span></a>
+      <a href="about.html" class="text-cp_text_secondary"><span>About</span></a>
+      <a href="contact.html" class="text-cp_text_primary font-600"><span>Contact</span></a>
+    </div>
+  </header>
+
+  <section class="pt-32 pb-16 bg-cp_palette_primary">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8">
+      <nav class="flex items-center gap-3 text-xs text-cp_text_tertiary_40 uppercase tracking-widest mb-10 font-500">
+        <a href="home.html" class="hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
+        <span>/</span>
+        <span class="text-cp_palette_secondary">Contact</span>
+      </nav>
+      <div class="grid md:grid-cols-2 gap-12 items-end reveal">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+            <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Get a Quote</span>
+          </div>
+          <h1 class="font-display font-800 text-5xl sm:text-7xl uppercase text-cp_text_tertiary leading-[0.9]">Let's
+            Move<br />Your Cargo.</h1>
+        </div>
+        <p class="text-cp_text_tertiary_60 text-lg leading-relaxed max-w-md">Tell us what you need to move, where, and
+          when. We respond with a full proposal within 4 business hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="py-12 bg-cp_background_default">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+        <div
+          class="bg-cp_background_paper border-l-4 p-7 flex items-start gap-4 hover:shadow-lg transition-shadow duration-300">
+          <div class="w-12 h-12 bg-cp_palette_primary flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mb-2">Email</p>
+            <p class="font-600 text-cp_palette_primary text-sm">info@nexuslogistics.sa</p>
+            <p class="text-xs text-cp_text_secondary mt-0.5">quotes@nexuslogistics.sa</p>
+          </div>
+        </div>
+        <div
+          class="bg-cp_background_paper border-l-4 p-7 flex items-start gap-4 hover:shadow-lg transition-shadow duration-300">
+          <div class="w-12 h-12 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mb-2">Phone</p>
+            <p class="font-600 text-cp_palette_primary text-sm">+966 11 000 0000</p>
+            <p class="text-xs text-cp_text_secondary mt-0.5">24/7 Operations Line</p>
+          </div>
+        </div>
+        <div
+          class="bg-cp_background_paper border-l-4 p-7 flex items-start gap-4 hover:shadow-lg transition-shadow duration-300">
+          <div class="w-12 h-12 bg-cp_palette_primary flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mb-2">Headquarters</p>
+            <p class="font-600 text-cp_palette_primary text-sm">Al Arid District, Riyadh</p>
+            <p class="text-xs text-cp_text_secondary mt-0.5">Saudi Arabia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-cp_background_default">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8 grid md:grid-cols-[1.4fr_1fr] gap-12 reveal">
+
+        <div class="bg-cp_background_paper border-t-4 p-8 sm:p-10">
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-6 h-0.5 bg-cp_palette_secondary"></span>
+              <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Freight Quote
+                Request</span>
+            </div>
+            <h2 class="font-display font-700 text-3xl sm:text-4xl uppercase text-cp_palette_primary mb-2">Request a
+              Quote</h2>
+            <p class="text-cp_text_secondary text-sm leading-relaxed">Complete the form and our team will respond with a
+              detailed freight proposal within 4 business hours.</p>
+          </div>
+          <form onsubmit="submitForm(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Full
+                    Name</span></label>
+                <input type="text" placeholder="Your full name"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Company</span></label>
+                <input type="text" placeholder="Company name"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Email</span></label>
+                <input type="email" placeholder="your@company.com"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Phone</span></label>
+                <input type="tel" placeholder="+966 5X XXX XXXX"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Service
+                  Required</span></label>
+              <select
+                class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300 appearance-none">
+                <option value="">Select a service…</option>
+                <option>Sea Freight — FCL</option>
+                <option>Sea Freight — LCL</option>
+                <option>Air Freight — Express</option>
+                <option>Air Freight — Standard</option>
+                <option>Air Freight — Charter</option>
+                <option>Ground Transport — FTL</option>
+                <option>Ground Transport — LTL</option>
+                <option>Customs Clearance Only</option>
+                <option>Full Supply Chain Solution</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Origin</span></label>
+                <input type="text" placeholder="City, Country"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Destination</span></label>
+                <input type="text" placeholder="City, Country"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Cargo
+                    Type</span></label>
+                <select
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300 appearance-none">
+                  <option value="">Select cargo type…</option>
+                  <option>General Cargo</option>
+                  <option>Perishable / Reefer</option>
+                  <option>Hazardous Materials</option>
+                  <option>Oversized / Heavy Lift</option>
+                  <option>Pharmaceutical</option>
+                  <option>Electronics</option>
+                  <option>Automotive</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Required
+                    Delivery Date</span></label>
+                <input type="date"
+                  class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300" />
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-700 uppercase tracking-widest text-cp_palette_primary mb-2"><span>Additional
+                  Notes</span></label>
+              <textarea rows="4" placeholder="Special handling, collection address, or anything else we should know…"
+                class="w-full border-2 border-cp_borders_main bg-cp_background_default text-cp_text_primary text-sm px-4 py-3 focus:outline-none focus: transition-colors duration-300 resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="group w-full bg-cp_palette_secondary text-cp_text_tertiary font-700 text-sm uppercase tracking-widest py-4 hover:bg-cp_palette_primary transition-colors duration-300 flex items-center justify-center gap-3">
+              Submit Quote Request
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+            <div id="form-success"
+              class="hidden bg-cp_palette_primary/10 border-2 text-cp_text_primary text-sm px-5 py-4">
+              <span class="font-700 text-cp_palette_primary">✓ </span>Request received — we'll respond within 4 business
+              hours.
+            </div>
+          </form>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-cp_palette_primary p-8">
+            <div class="flex items-center gap-3 mb-7">
+              <span class="w-6 h-0.5 bg-cp_palette_secondary"></span>
+              <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Global Offices</span>
+            </div>
+            <div class="space-y-5">
+              <div class="border-b pb-5 flex items-start justify-between">
+                <div>
+                  <p class="font-display font-700 text-xl uppercase text-cp_text_tertiary">Riyadh</p>
+                  <p class="text-sm text-cp_text_tertiary_60 mt-0.5">Al Arid District · Headquarters</p>
+                </div>
+                <span
+                  class="text-xs font-600 bg-cp_palette_secondary text-cp_text_tertiary px-2.5 py-1 uppercase tracking-wide mt-0.5">HQ</span>
+              </div>
+              <div class="border-b pb-5">
+                <p class="font-display font-700 text-xl uppercase text-cp_text_tertiary">Dubai</p>
+                <p class="text-sm text-cp_text_tertiary_60 mt-0.5">Jebel Ali Free Zone</p>
+              </div>
+              <div class="border-b pb-5">
+                <p class="font-display font-700 text-xl uppercase text-cp_text_tertiary">Shanghai</p>
+                <p class="text-sm text-cp_text_tertiary_60 mt-0.5">Pudong District · Asia Pacific</p>
+              </div>
+              <div>
+                <p class="font-display font-700 text-xl uppercase text-cp_text_tertiary">Hamburg</p>
+                <p class="text-sm text-cp_text_tertiary_60 mt-0.5">HafenCity · European Operations</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-cp_background_paper border border-cp_borders_main p-7">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-6 h-0.5 bg-cp_palette_secondary"></span>
+              <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Operations
+                Hours</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-cp_borders_main pb-3">
+                <span class="font-display font-700 text-lg uppercase text-cp_palette_primary">Sun – Thu</span>
+                <span class="text-sm font-600 text-cp_palette_primary">8:00 AM – 6:00 PM</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-cp_borders_main pb-3">
+                <span class="font-display font-700 text-lg uppercase text-cp_palette_primary">Friday</span>
+                <span class="text-sm font-500 text-cp_text_secondary">Closed</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-display font-700 text-lg uppercase text-cp_palette_primary">Operations Line</span>
+                <span class="text-sm font-700 text-cp_palette_secondary">24 / 7</span>
+              </div>
+            </div>
+          </div>
+          <div class="overflow-hidden border border-cp_borders_main" style="height:200px;">
+            <iframe src="https://maps.google.com/maps?q=Al+Arid+Riyadh+Saudi+Arabia&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0 grayscale" loading="lazy" title="NEXUS HQ"></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="py-24 bg-cp_background_paper border-t border-cp_borders_main">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-14 reveal">
+          <div class="flex items-center gap-3 justify-center mb-5">
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+            <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Common Questions</span>
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+          </div>
+          <h2 class="font-display font-700 text-4xl sm:text-5xl uppercase text-cp_palette_primary">FAQ</h2>
+        </div>
+        <div class="divide-y-2 border-y-2 border-cp_borders_main reveal">
+          <div>
+            <button class="faq-q w-full flex items-center justify-between py-5 text-left group"
+              onclick="toggleFaq(this)">
+              <span
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300 pr-6">How
+                quickly can you provide a freight quote?</span>
+              <div
+                class="faq-icon w-8 h-8 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0 text-cp_text_tertiary font-700 text-lg">
+                +</div>
+            </button>
+            <div class="faq-a hidden pb-5">
+              <p class="text-sm text-cp_text_secondary leading-relaxed">For standard shipments, we respond within 4
+                business hours. For complex project cargo, allow 24 hours for a comprehensive proposal. Urgent same-day
+                quotes are available — contact our operations line directly.</p>
+            </div>
+          </div>
+          <div>
+            <button class="faq-q w-full flex items-center justify-between py-5 text-left group"
+              onclick="toggleFaq(this)">
+              <span
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300 pr-6">Do
+                you handle Saudi customs clearance?</span>
+              <div
+                class="faq-icon w-8 h-8 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0 text-cp_text_tertiary font-700 text-lg">
+                +</div>
+            </button>
+            <div class="faq-a hidden pb-5">
+              <p class="text-sm text-cp_text_secondary leading-relaxed">Yes. NEXUS holds a full customs broker licence
+                in Saudi Arabia. We manage all Saudi Customs Authority requirements, SASO product certification, and
+                Fasah portal submissions directly.</p>
+            </div>
+          </div>
+          <div>
+            <button class="faq-q w-full flex items-center justify-between py-5 text-left group"
+              onclick="toggleFaq(this)">
+              <span
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300 pr-6">Can
+                you move oversized or project cargo?</span>
+              <div
+                class="faq-icon w-8 h-8 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0 text-cp_text_tertiary font-700 text-lg">
+                +</div>
+            </button>
+            <div class="faq-a hidden pb-5">
+              <p class="text-sm text-cp_text_secondary leading-relaxed">Yes. Our project cargo team handles OOG
+                shipments, heavy machinery, and complex multi-modal moves including route surveys, permits, and escort
+                coordination.</p>
+            </div>
+          </div>
+          <div>
+            <button class="faq-q w-full flex items-center justify-between py-5 text-left group"
+              onclick="toggleFaq(this)">
+              <span
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300 pr-6">Do
+                you offer real-time shipment tracking?</span>
+              <div
+                class="faq-icon w-8 h-8 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0 text-cp_text_tertiary font-700 text-lg">
+                +</div>
+            </button>
+            <div class="faq-a hidden pb-5">
+              <p class="text-sm text-cp_text_secondary leading-relaxed">Yes. All NEXUS shipments are assigned a tracking
+                reference via our client portal and email updates. Road transport uses GPS tracking with live updates
+                available on request.</p>
+            </div>
+          </div>
+          <div>
+            <button class="faq-q w-full flex items-center justify-between py-5 text-left group"
+              onclick="toggleFaq(this)">
+              <span
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300 pr-6">What
+                industries do you specialise in?</span>
+              <div
+                class="faq-icon w-8 h-8 bg-cp_palette_secondary flex items-center justify-center flex-shrink-0 text-cp_text_tertiary font-700 text-lg">
+                +</div>
+            </button>
+            <div class="faq-a hidden pb-5">
+              <p class="text-sm text-cp_text_secondary leading-relaxed">We serve industrial manufacturing, retail,
+                pharma, construction, automotive, technology, and food & beverage. Specialist operations managers are
+                available for regulated sectors like pharma and hazmat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-cp_palette_primary pt-16 pb-10">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 bg-cp_palette_primary flex items-center justify-center">
+              <svg class="w-4 h-4 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <span class="font-display text-2xl font-700 tracking-[0.15em] uppercase text-cp_text_tertiary">NEXUS</span>
+          </div>
+          <p class="text-sm text-cp_text_tertiary_60 leading-relaxed max-w-xs mb-5">Global logistics and freight
+            solutions headquartered in Al Arid, Riyadh. Offices in Dubai, Shanghai, and Hamburg.</p>
+          <p class="text-sm text-cp_text_tertiary_60 mb-1">info@nexuslogistics.sa</p>
+          <p class="text-sm text-cp_text_tertiary_60">+966 11 000 0000</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-700 uppercase tracking-[0.3em] text-cp_palette_secondary mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Sea
+                  Freight</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Air
+                  Freight</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Ground
+                  Transport</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Customs
+                  Clearance</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-700 uppercase tracking-[0.3em] text-cp_palette_secondary mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>About
+                  NEXUS</span></a></li>
+            <li><a href="contact.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Get
+                  a Quote</span></a></li>
+            <li><a href="contact.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Contact
+                  Us</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-cp_text_tertiary_40">© 2026 NEXUS Logistics. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#"
+            class="text-sm text-cp_text_tertiary_40 hover:text-cp_text_tertiary transition-colors duration-300"><span>Privacy
+              Policy</span></a>
+          <a href="#"
+            class="text-sm text-cp_text_tertiary_40 hover:text-cp_text_tertiary transition-colors duration-300"><span>Terms</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () { const s = document.createElement('style'); s.textContent = `a,button{cursor:pointer;}body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Manrope",system-ui,sans-serif;overflow-x:hidden;}.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}.reveal.visible{opacity:1;transform:translateY(0);}input,textarea,select{outline:none;}`; document.head.appendChild(s); })();
+    const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu'), bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2'), bar3 = document.getElementById('bar3'); let open = false;
+    if (menuBtn) { menuBtn.addEventListener('click', () => { open = !open; mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); bar1.classList.toggle('translate-y-2'); bar1.classList.toggle('rotate-45'); bar2.classList.toggle('opacity-0'); bar3.classList.toggle('-translate-y-2'); bar3.classList.toggle('rotate-45'); }); if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { open = false; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); })); }
+    function submitForm(e) { e.preventDefault(); const s = document.getElementById('form-success'); s.classList.remove('hidden'); setTimeout(() => s.classList.add('hidden'), 7000); }
+    function toggleFaq(btn) { const a = btn.nextElementSibling, icon = btn.querySelector('.faq-icon'), isOpen = !a.classList.contains('hidden'); document.querySelectorAll('.faq-a').forEach(x => x.classList.add('hidden')); document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+'); if (!isOpen) { a.classList.remove('hidden'); icon.textContent = '−'; } }
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); obs.unobserve(x.target); } }), { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>

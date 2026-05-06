@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – NEXUS Logistics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style id="dynamic-color-styles">
+    @layer base {
+      :root {
+        --palette-primary: #3B82F6;
+        --palette-secondary: #F97316;
+        --text-primary: #0F172A;
+        --text-secondary: #64748B;
+        --text-tertiary: #F4F4F6;
+        --background-default: #F8FAFC;
+        --background-paper: #FFFFFF;
+        --borders-main: #E2E8F0;
+      }
+
+      :dir(ltr) {
+        font-family: "Manrope", system-ui, sans-serif;
+      }
+    }
+
+    .bg-cp_palette_primary {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .bg-cp_palette_secondary {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .bg-cp_background_default {
+      background-color: var(--background-default) !important;
+    }
+
+    .bg-cp_background_paper {
+      background-color: var(--background-paper) !important;
+    }
+
+    .text-cp_palette_primary {
+      color: var(--palette-primary) !important;
+    }
+
+    .text-cp_palette_secondary {
+      color: var(--palette-secondary) !important;
+    }
+
+    .text-cp_text_primary {
+      color: var(--text-primary) !important;
+    }
+
+    .text-cp_text_secondary {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-cp_text_tertiary {
+      color: var(--text-tertiary) !important;
+    }
+
+    .text-cp_text_tertiary_60 {
+      color: rgba(244, 244, 246, 0.6) !important;
+    }
+
+    .text-cp_text_tertiary_40 {
+      color: rgba(244, 244, 246, 0.4) !important;
+    }
+
+    .text-cp_text_tertiary_30 {
+      color: rgba(244, 244, 246, 0.3) !important;
+    }
+
+    .border-cp_borders_main {
+      border-color: var(--borders-main) !important;
+    }
+
+    .hover\:bg-cp_palette_primary:hover {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .hover\:bg-cp_palette_secondary:hover {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .hover\:bg-cp_background_default:hover {
+      background-color: var(--background-default) !important;
+    }
+
+    .hover\:bg-cp_background_paper:hover {
+      background-color: var(--background-paper) !important;
+    }
+
+    .hover\:text-cp_palette_primary:hover {
+      color: var(--palette-primary) !important;
+    }
+
+    .hover\:text-cp_palette_secondary:hover {
+      color: var(--palette-secondary) !important;
+    }
+
+    .hover\:text-cp_text_primary:hover {
+      color: var(--text-primary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary:hover {
+      color: var(--text-tertiary) !important;
+    }
+
+    .font-display {
+      font-family: 'Barlow Condensed', Impact, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="fixed w-full z-50 bg-cp_background_paper border-b border-cp_borders_main">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8 py-4 grid grid-cols-3 items-center">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-500">
+        <a href="home.html"
+          class="text-cp_text_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>Home</span></a>
+        <a href="services.html"
+          class="text-cp_text_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>Services</span></a>
+      </nav>
+      <div class="flex justify-center">
+        <a href="home.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-cp_palette_primary flex items-center justify-center">
+            <svg class="w-4 h-4 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <span class="font-display text-2xl font-700 tracking-[0.15em] uppercase text-cp_palette_primary">NEXUS</span>
+        </a>
+      </div>
+      <div class="hidden md:flex items-center justify-end gap-8 text-sm font-500">
+        <a href="about.html" class="text-cp_text_primary font-600 border-b-2 pb-0.5"><span>About</span></a>
+        <a href="contact.html"
+          class="bg-cp_palette_secondary text-cp_text_tertiary font-600 px-6 py-2.5 hover:bg-cp_palette_primary transition-colors duration-300"><span>Get
+            a Quote</span></a>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end">
+        <span id="bar1" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar2" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar3" class="block w-5 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+      </button>
+    </div>
+    <div id="mobile-menu"
+      class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_background_paper border-t border-cp_borders_main">
+      <a href="home.html" class="text-cp_text_secondary"><span>Home</span></a>
+      <a href="services.html" class="text-cp_text_secondary"><span>Services</span></a>
+      <a href="about.html" class="text-cp_text_primary font-600"><span>About</span></a>
+      <a href="contact.html" class="bg-cp_palette_secondary text-cp_text_tertiary px-8 py-3 font-600"><span>Get a
+          Quote</span></a>
+    </div>
+  </header>
+
+  <section class="pt-32 pb-0 bg-cp_palette_primary overflow-hidden">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8 pb-16">
+      <nav class="flex items-center gap-3 text-xs text-cp_text_tertiary_40 uppercase tracking-widest mb-10 font-500">
+        <a href="home.html" class="hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
+        <span>/</span>
+        <span class="text-cp_palette_secondary">About</span>
+      </nav>
+      <div class="grid md:grid-cols-2 gap-12 items-end reveal">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+            <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Est. 2009 · Al Arid,
+              Riyadh</span>
+          </div>
+          <h1 class="font-display font-800 text-5xl sm:text-7xl uppercase text-cp_text_tertiary leading-[0.9]">15
+            Years<br />Moving the<br />World's Cargo.</h1>
+        </div>
+        <p class="text-cp_text_tertiary_60 text-lg leading-relaxed max-w-md">NEXUS was founded on a single conviction:
+          that logistics should be the least complicated part of running a global business.</p>
+      </div>
+    </div>
+    <div class="w-full overflow-hidden" style="height:300px;">
+      <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1800&auto=format&fit=crop"
+        alt="NEXUS operations" class="w-full h-full object-cover opacity-40" />
+    </div>
+  </section>
+
+  <main>
+
+    <section class="py-24 bg-cp_background_paper">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-16 items-start">
+        <div class="reveal">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+            <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Our Story</span>
+          </div>
+          <h2 class="font-display font-700 text-4xl sm:text-5xl uppercase text-cp_palette_primary leading-[0.95] mb-8">
+            Built by operators,<br />not administrators.</h2>
+          <p class="text-cp_text_secondary leading-relaxed mb-5">NEXUS was founded in 2009 by Abdulaziz Al-Shehri and
+            Nora Hamdan — two logistics professionals who had spent years watching freight companies prioritize
+            paperwork over performance. They believed there was a better way.</p>
+          <p class="text-cp_text_secondary leading-relaxed mb-5">Starting with a single truck and a customs clearance
+            licence in Al Arid, Riyadh, NEXUS grew through word of mouth — client by client — by consistently delivering
+            when others couldn't.</p>
+          <p class="text-cp_text_secondary leading-relaxed mb-10">Today we move over 5,200 shipments per year across 60+
+            countries, with offices in Riyadh, Dubai, Shanghai, and Hamburg and a team of 180 logistics professionals.
+          </p>
+          <div class="grid grid-cols-3 gap-6 border-t-4 pt-8">
+            <div>
+              <p class="font-display font-700 text-4xl uppercase text-cp_palette_primary">2009</p>
+              <p class="text-xs font-600 uppercase tracking-widest text-cp_text_secondary mt-1">Founded</p>
+            </div>
+            <div>
+              <p class="font-display font-700 text-4xl uppercase text-cp_palette_primary">180</p>
+              <p class="text-xs font-600 uppercase tracking-widest text-cp_text_secondary mt-1">Employees</p>
+            </div>
+            <div>
+              <p class="font-display font-700 text-4xl uppercase text-cp_palette_primary">4</p>
+              <p class="text-xs font-600 uppercase tracking-widest text-cp_text_secondary mt-1">Offices</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal border border-cp_borders_main">
+          <div
+            class="p-7 border-b border-cp_borders_main hover:bg-cp_background_default transition-colors duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-cp_palette_secondary flex-shrink-0 mt-1.5"></div>
+              <div>
+                <h3 class="font-600 text-cp_palette_primary mb-2">We say no when we have to.</h3>
+                <p class="text-sm text-cp_text_secondary leading-relaxed">If we can't guarantee a shipment, we won't
+                  take it. That honesty has built every long-term relationship we have.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-7 border-b border-cp_borders_main hover:bg-cp_background_default transition-colors duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-cp_palette_secondary flex-shrink-0 mt-1.5"></div>
+              <div>
+                <h3 class="font-600 text-cp_palette_primary mb-2">Local knowledge at every port.</h3>
+                <p class="text-sm text-cp_text_secondary leading-relaxed">Our agent network isn't a contractor list —
+                  it's a community of logistics professionals we've trained and worked with for years.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-7 border-b border-cp_borders_main hover:bg-cp_background_default transition-colors duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-cp_palette_secondary flex-shrink-0 mt-1.5"></div>
+              <div>
+                <h3 class="font-600 text-cp_palette_primary mb-2">Technology plus humans.</h3>
+                <p class="text-sm text-cp_text_secondary leading-relaxed">Real-time tracking matters. So does a human
+                  answering the phone at 11pm when your cargo is held at customs. Both are non-negotiable.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-7 hover:bg-cp_background_default transition-colors duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-2 h-2 bg-cp_palette_secondary flex-shrink-0 mt-1.5"></div>
+              <div>
+                <h3 class="font-600 text-cp_palette_primary mb-2">Speed is a strategy, not a promise.</h3>
+                <p class="text-sm text-cp_text_secondary leading-relaxed">Our 99.4% on-time rate isn't luck — it's
+                  careful route engineering and proactive planning on every timeline.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-cp_background_default border-t border-cp_borders_main">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+              <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Leadership</span>
+            </div>
+            <h2 class="font-display font-700 text-5xl sm:text-6xl uppercase text-cp_palette_primary leading-[0.95]">The
+              Team</h2>
+          </div>
+          <p class="text-cp_text_secondary text-sm leading-relaxed max-w-xs">180 logistics professionals across 4
+            continents with one focus — getting your cargo there.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+          <div
+            class="reveal bg-cp_background_paper border border-cp_borders_main hover: hover:shadow-lg transition-all duration-300 group">
+            <div class="overflow-hidden aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop"
+                alt="Abdulaziz Al-Shehri" class="w-full h-full object-cover team-img" />
+            </div>
+            <div class="p-5 border-t-4">
+              <h3
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300">
+                Abdulaziz Al-Shehri</h3>
+              <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mt-1 mb-3">Co-Founder &amp;
+                CEO</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed">20 years in freight forwarding. Former COO at
+                Gulf Freight Alliance. FIATA-certified.</p>
+            </div>
+          </div>
+
+          <div
+            class="reveal bg-cp_background_paper border border-cp_borders_main hover: hover:shadow-lg transition-all duration-300 group">
+            <div class="overflow-hidden aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop"
+                alt="Nora Hamdan" class="w-full h-full object-cover team-img" />
+            </div>
+            <div class="p-5 border-t-4">
+              <h3
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300">
+                Nora Hamdan</h3>
+              <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mt-1 mb-3">Co-Founder &amp;
+                COO</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed">Former Head of Customs Operations, Saudi Customs
+                Authority. Expert in GCC regulatory compliance.</p>
+            </div>
+          </div>
+
+          <div
+            class="reveal bg-cp_background_paper border border-cp_borders_main hover: hover:shadow-lg transition-all duration-300 group">
+            <div class="overflow-hidden aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop"
+                alt="Liang Wei" class="w-full h-full object-cover team-img" />
+            </div>
+            <div class="p-5 border-t-4">
+              <h3
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300">
+                Liang Wei</h3>
+              <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mt-1 mb-3">Director, Asia
+                Pacific</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed">15 years managing Asia-Middle East corridors.
+                Heads our Shanghai office and all Asia-Pacific carrier relationships.</p>
+            </div>
+          </div>
+
+          <div
+            class="reveal bg-cp_background_paper border border-cp_borders_main hover: hover:shadow-lg transition-all duration-300 group">
+            <div class="overflow-hidden aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=500&auto=format&fit=crop"
+                alt="Klaus Fischer" class="w-full h-full object-cover team-img" />
+            </div>
+            <div class="p-5 border-t-4">
+              <h3
+                class="font-display font-700 text-xl uppercase text-cp_palette_primary group-hover:text-cp_palette_primary transition-colors duration-300">
+                Klaus Fischer</h3>
+              <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_secondary mt-1 mb-3">Director, Europe
+              </p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed">Former Senior Port Agent, Hamburg Port
+                Authority. Leads European operations and Northern European carrier partnerships.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-cp_background_paper border-t border-cp_borders_main">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-12 reveal">
+          <div class="flex items-center gap-3 justify-center mb-5">
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+            <span class="text-xs font-600 uppercase tracking-[0.3em] text-cp_palette_secondary">Certified</span>
+            <span class="w-8 h-0.5 bg-cp_palette_secondary"></span>
+          </div>
+          <h2 class="font-display font-700 text-4xl sm:text-5xl uppercase text-cp_palette_primary">Accreditations</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 reveal">
+          <div
+            class="bg-cp_background_default border border-cp_borders_main p-6 flex flex-col items-center gap-3 text-center hover: hover:shadow-md transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_primary flex items-center justify-center">
+              <svg class="w-6 h-6 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_primary">FIATA Member</p>
+            <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Intl. Freight Forwarders</p>
+          </div>
+          <div
+            class="bg-cp_background_default border border-cp_borders_main p-6 flex flex-col items-center gap-3 text-center hover: hover:shadow-md transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_primary flex items-center justify-center">
+              <svg class="w-6 h-6 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_primary">ISO 9001:2015</p>
+            <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Quality Management</p>
+          </div>
+          <div
+            class="bg-cp_background_default border border-cp_borders_main p-6 flex flex-col items-center gap-3 text-center hover: hover:shadow-md transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_secondary flex items-center justify-center">
+              <svg class="w-6 h-6 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+              </svg>
+            </div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_primary">AEO Certified</p>
+            <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Authorised Economic Operator</p>
+          </div>
+          <div
+            class="bg-cp_background_default border border-cp_borders_main p-6 flex flex-col items-center gap-3 text-center hover: hover:shadow-md transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_secondary flex items-center justify-center">
+              <svg class="w-6 h-6 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <p class="text-xs font-700 uppercase tracking-widest text-cp_palette_primary">IATA Accredited</p>
+            <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Air Cargo Agent Approved</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-cp_palette_secondary">
+      <div class="max-w-screen-xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 items-center reveal">
+        <div>
+          <h2 class="font-display font-800 text-5xl sm:text-6xl uppercase text-cp_text_tertiary leading-[0.9] mb-6">Want
+            to work with NEXUS?</h2>
+          <p class="text-cp_text_tertiary_60 leading-relaxed mb-10 max-w-md text-lg">Tell us about your logistics
+            challenge and we'll design a solution around it.</p>
+          <a href="contact.html"
+            class="group inline-flex items-center gap-3 bg-cp_palette_primary text-cp_text_tertiary font-700 px-8 py-4 hover:bg-cp_background_paper hover:text-cp_palette_secondary transition-all duration-300">
+            <span>Get in Touch</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-cp_background_paper/15 p-6 text-center">
+            <p class="font-display font-800 text-4xl uppercase text-cp_text_tertiary">5,200<span
+                class="text-cp_text_tertiary_30 text-2xl">+</span></p>
+            <p class="text-xs font-600 uppercase tracking-widest text-cp_text_tertiary_60 mt-2">Shipments / Year</p>
+          </div>
+          <div class="bg-cp_background_paper/15 p-6 text-center">
+            <p class="font-display font-800 text-4xl uppercase text-cp_text_tertiary">99.4<span
+                class="text-cp_text_tertiary_30 text-2xl">%</span></p>
+            <p class="text-xs font-600 uppercase tracking-widest text-cp_text_tertiary_60 mt-2">On-Time Rate</p>
+          </div>
+          <div class="bg-cp_background_paper/15 p-6 text-center">
+            <p class="font-display font-800 text-4xl uppercase text-cp_text_tertiary">60<span
+                class="text-cp_text_tertiary_30 text-2xl">+</span></p>
+            <p class="text-xs font-600 uppercase tracking-widest text-cp_text_tertiary_60 mt-2">Countries</p>
+          </div>
+          <div class="bg-cp_background_paper/15 p-6 text-center">
+            <p class="font-display font-800 text-4xl uppercase text-cp_text_tertiary">180</p>
+            <p class="text-xs font-600 uppercase tracking-widest text-cp_text_tertiary_60 mt-2">Team Members</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-cp_palette_primary pt-16 pb-10">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 bg-cp_palette_primary flex items-center justify-center">
+              <svg class="w-4 h-4 text-cp_text_tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <span class="font-display text-2xl font-700 tracking-[0.15em] uppercase text-cp_text_tertiary">NEXUS</span>
+          </div>
+          <p class="text-sm text-cp_text_tertiary_60 leading-relaxed max-w-xs mb-5">Global logistics and freight
+            solutions headquartered in Al Arid, Riyadh.</p>
+          <p class="text-sm text-cp_text_tertiary_60 mb-1">info@nexuslogistics.sa</p>
+          <p class="text-sm text-cp_text_tertiary_60">+966 11 000 0000</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-700 uppercase tracking-[0.3em] text-cp_palette_secondary mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Sea
+                  Freight</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Air
+                  Freight</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Ground
+                  Transport</span></a></li>
+            <li><a href="services.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Customs
+                  Clearance</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-700 uppercase tracking-[0.3em] text-cp_palette_secondary mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>About
+                  NEXUS</span></a></li>
+            <li><a href="contact.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Get
+                  a Quote</span></a></li>
+            <li><a href="contact.html"
+                class="text-sm text-cp_text_tertiary_60 hover:text-cp_text_tertiary transition-colors duration-300"><span>Contact
+                  Us</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-cp_text_tertiary_40">© 2026 NEXUS Logistics. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#"
+            class="text-sm text-cp_text_tertiary_40 hover:text-cp_text_tertiary transition-colors duration-300"><span>Privacy
+              Policy</span></a>
+          <a href="#"
+            class="text-sm text-cp_text_tertiary_40 hover:text-cp_text_tertiary transition-colors duration-300"><span>Terms</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () { const s = document.createElement('style'); s.textContent = `a,button{cursor:pointer;}body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Manrope",system-ui,sans-serif;overflow-x:hidden;}.team-img{transition:transform 0.6s ease;}.team-card:hover .team-img{transform:scale(1.04);}.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}.reveal.visible{opacity:1;transform:translateY(0);}`; document.head.appendChild(s); })();
+    const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu'), bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2'), bar3 = document.getElementById('bar3'); let open = false;
+    if (menuBtn) { menuBtn.addEventListener('click', () => { open = !open; mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); bar1.classList.toggle('translate-y-2'); bar1.classList.toggle('rotate-45'); bar2.classList.toggle('opacity-0'); bar3.classList.toggle('-translate-y-2'); bar3.classList.toggle('rotate-45'); }); if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { open = false; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); })); }
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); obs.unobserve(x.target); } }), { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
